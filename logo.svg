@@ -1,0 +1,27 @@
+import React, { useState } from "react";
+import "./MenuSection.css";
+
+const MenuSection = ({ title, items }) => {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <div className="menu-section">
+      <div className="menu-header" onClick={() => setOpen(!open)}>
+        <span>{title}</span>
+        <span>{open ? "▲" : "▼"}</span>
+      </div>
+
+      {open && (
+        <div className="menu-items">
+          {items.map((item, index) => (
+            <label key={index}>
+              <input type="checkbox" /> {item}
+            </label>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+};
+
+export default MenuSection;
